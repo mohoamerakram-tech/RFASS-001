@@ -1,5 +1,7 @@
 # RFASS-001: Self-Hosted Red Team AI Operations Platform
 
+> *Future Gadget Lab Note (Divergence `1.048596`): capability without containment belongs to SERN; capability bound by egress isolation and a signed ROE belongs to the operator.*
+
 A hardened, reproducible, **red team operator platform** built on Debian 13, Docker Compose, Tailscale, UFW, `iptables` (`DOCKER-USER`), and systemd.
 
 RFASS-001 turns a low-power, non-GPU host (8 GB RAM, x86_64) into a 24/7 **uncensored-AI-backed chatbot** for red team operators. An agent runs inside a strictly isolated, unprivileged container, is driven remotely over Telegram by an allowlisted operator, and reasons against a refusal-tuned inference endpoint so that offensive-security questions get technical answers instead of policy boilerplate — while every capability stays contained inside the lab boundary.
@@ -68,6 +70,8 @@ Phase-by-phase guidance lives in [docs/PLAYBOOK.md](docs/PLAYBOOK.md), the capab
 ---
 
 ## Architecture Overview
+
+> *Outbound-only D-Mail discipline: operator commands traverse the allowlisted Telegram long-polling channel while inbound and lateral paths stay sealed.*
 
 ```text
                    [ Red Team Operator (Phone / Laptop) ]
@@ -253,3 +257,7 @@ Red team focused: EDR/AV detection-surface research, direct syscalls, APC execut
 ## License
 
 Released for authorized security research and educational use. See [docs/SECURITY.md](docs/SECURITY.md) for the operating constraints this platform enforces.
+
+---
+
+*Future Gadget Lab · IBN 5100 Archive · Divergence 1.048596 · El Psy Kongroo.*
